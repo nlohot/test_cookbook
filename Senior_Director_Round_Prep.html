@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senior Director Round Prep</title>
+<meta name="claude:search" content="An interview preparation workbook for a senior director round on AI and technology risk leadership. A searchable question bank with model answers, what the interviewer is testing, pitfalls and follow-ups, plus a vision line, a draft risk appetite statement and questions to ask. Left sidebar navigation, search and a practice mode, like a study binder.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a personal briefing binder for a senior risk interview, calm and precise
+   IDEA a tabbed field manual: left spine of tabs and search, pages of evidence cards
+   PICTURE the evidence map: every JD area against every employer, each dot a story you can open
+   COLOUR deep forest green spine, white pages, warm gold accent for spoken answers, semantic tints for callouts
+   TYPE Source Sans 3 throughout, heavier weights for headings
+   LAYOUT sticky left spine (search, practice, nav) with content column; on phones the spine becomes a slide-in drawer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1412);--ink:light-dark(#18201d,#e6ece9);--mute:light-dark(#56635d,#9fb0a8);--rule:light-dark(#dde4e0,#26302c);--card:light-dark(#ffffff,#141b18);--soft:light-dark(#f3f6f4,#18211d);
+--spine:#0e3b30;--spine2:#134a3d;--spineInk:#e7f1ec;--spineMute:#a9c4b9;--gold:#c99a2e;--goldSoft:light-dark(#fbf4e2,#2a2414);--goldInk:light-dark(#6b4f10,#e9cf8f);
+--tip:light-dark(#e8f3ee,#13261f);--tipB:#2f8a68;--warn:light-dark(#fdf0ea,#2b1a14);--warnB:#c2562b;--key:light-dark(#eef1fb,#171c2c);--keyB:#3d5bc4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 "Source Sans 3","Segoe UI",system-ui,-apple-system,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.app{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;background:var(--spine);color:var(--spineInk);padding:20px 16px 40px;border-right:1px solid #0a2c24}
+aside .brand{font-weight:800;font-size:17px;line-height:1.25;margin:2px 4px 2px}
+aside .brand small{display:block;font-weight:500;font-size:13px;color:var(--spineMute);margin-top:3px}
+.search{position:relative;margin:16px 0 10px}
+.search input{width:100%;font:inherit;font-size:16px;padding:11px 36px 11px 12px;border-radius:9px;border:1px solid #2c6555;background:#0a2f26;color:#fff;outline:none}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,154,46,.3)}
+.search input::placeholder{color:#8fb1a4}
+.search button{position:absolute;right:6px;top:7px;width:30px;height:30px;border:0;border-radius:6px;background:transparent;color:#cfe2da;font-size:18px;cursor:pointer;display:none}
+.search.has button{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tool{display:flex;align-items:center;gap:8px;font-size:14px;background:var(--spine2);border:1px solid #2a5e50;border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--spineInk);min-height:40px}
+.tool input{accent-color:var(--gold);width:17px;height:17px}
+button.tool{font:inherit;font-size:14px}
+.prog{font-size:13px;color:var(--spineMute);margin:4px 4px 14px}
+.bar{height:6px;background:#0a2f26;border-radius:4px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.ng{font-size:12.5px;font-weight:700;color:var(--gold);margin:18px 6px 4px;letter-spacing:.02em}
+.nl{display:block;text-decoration:none;padding:6px 8px;border-radius:7px;font-size:15px;line-height:1.3;color:var(--spineInk)}
+.nl:hover,.nl:focus-visible{background:var(--spine2);outline:none}
+.nl.on{background:#1d5c4c;box-shadow:inset 3px 0 var(--gold)}
+.nsub{margin:0 0 4px 12px;border-left:1px solid #2a5e50;padding-left:8px;display:none}
+.nl.on+.nsub,.nsub.open{display:block}
+.nsub a{display:block;text-decoration:none;font-size:13.5px;color:var(--spineMute);padding:3px 6px;line-height:1.3;border-radius:5px}
+.nsub a:hover{color:#fff;background:var(--spine2)}
+#results{display:none}
+.searching #navlist{display:none}.searching #results{display:block}
+.res{display:block;text-decoration:none;padding:8px 9px;border-radius:8px;margin-bottom:4px;background:var(--spine2)}
+.res:hover,.res:focus-visible{outline:2px solid var(--gold)}
+.res b{display:block;font-size:14px;line-height:1.3}
+.res span{display:block;font-size:12.5px;color:var(--spineMute);line-height:1.35;margin-top:3px}
+.res span mark{background:var(--gold);color:#1a1200;border-radius:2px;padding:0 2px}
+.rescount{font-size:13px;color:var(--spineMute);margin:4px 4px 8px}
+main{padding:0 clamp(18px,4vw,56px) 80px;max-width:1080px}
+.hero{padding:clamp(26px,4vw,48px) 0 18px;border-bottom:1px solid var(--rule)}
+.hero h1{font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.hero p{margin:0;color:var(--mute);font-size:17px;max-width:70ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:18px 0 4px}
+.stats div{font-size:14px;color:var(--mute)}.stats b{display:block;font-size:28px;line-height:1.1;color:var(--ink)}
+.emapwrap h2{font-size:22px;margin:26px 0 4px}.emapwrap p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.emap table{min-width:640px}
+.emap th,.emap td{border:1px solid var(--rule);padding:6px 8px;text-align:left;font-size:14px}
+.emap thead th{background:var(--soft);font-size:13px}
+.emap tbody th{font-weight:600;white-space:nowrap}
+.emap tbody th a{text-decoration:none}.emap tbody th a:hover{text-decoration:underline}
+.emap td.has{background:light-dark(#eef6f2,#14231d)}
+.emap td.n{text-align:right;font-weight:700;width:70px}
+.dot{display:inline-grid;place-items:center;width:24px;height:24px;margin:2px;border-radius:50%;background:var(--spine);color:#fff;font-size:12px;font-weight:700;text-decoration:none}
+.dot:hover,.dot:focus-visible{background:var(--gold);color:#1a1200;outline:none}
+.sec{padding:36px 0 10px;border-bottom:1px solid var(--rule)}
+.grp{font-size:13px;font-weight:700;color:var(--gold)}
+.sec>h2{font-size:clamp(25px,2.6vw,32px);line-height:1.12;letter-spacing:-.015em;margin:2px 0 8px;font-weight:800}
+.intro{font-size:17.5px;color:var(--mute);max-width:75ch}
+h3.sub{font-size:19px;margin:22px 0 8px;font-weight:700}
+.lst li{margin-bottom:5px}
+.tw{overflow-x:auto;margin:12px 0 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+thead th{border-bottom:2px solid var(--ink);font-size:14px;white-space:nowrap}
+.call{border-radius:10px;padding:13px 16px;margin:16px 0;border-left:4px solid}
+.call .ct{font-weight:700;margin-bottom:4px}
+.call.tip{background:var(--tip);border-color:var(--tipB)}.call.warn{background:var(--warn);border-color:var(--warnB)}.call.key{background:var(--key);border-color:var(--keyB)}
+details.ans{border:1px solid var(--rule);border-radius:10px;margin:8px 0;background:var(--card)}
+details.ans>summary{cursor:pointer;padding:11px 14px;font-weight:600;list-style:none;position:relative;padding-right:34px}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::after{content:"+";position:absolute;right:13px;top:8px;font-size:20px;color:var(--mute)}
+details.ans[open]>summary::after{content:"−"}
+details.ans>div{padding:0 14px 13px}
+details.say{background:var(--goldSoft);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+details.say>summary{color:var(--goldInk)}
+details.say>div{font-size:16.5px}
+.story{border:1px solid var(--rule);border-radius:14px;padding:18px 20px 12px;margin:18px 0;background:var(--card);scroll-margin-top:16px}
+.story:target{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 60%,transparent)}
+.story header h3{margin:0 0 8px;font-size:21px;line-height:1.25}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--rule);text-decoration:none;white-space:nowrap}
+.chip.org{background:var(--spine);color:#fff;border-color:var(--spine)}
+.chip.when{color:var(--mute)}
+.chip.jd:hover{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--rule)}
+.row .lab,.lab2{font-size:13px;font-weight:700;color:var(--mute);padding-top:2px}
+.row ul{margin:0;padding-left:18px}.row li{margin-bottom:3px}
+.fus{margin-top:6px}.lab2{margin:10px 0 2px}
+details.fu>summary{font-weight:600;font-size:15.5px}
+.mine{font-size:14.5px;color:var(--mute);background:var(--soft);border-radius:8px;padding:9px 12px;margin:10px 0 4px}
+.story footer,.qa .done{display:flex;justify-content:flex-end}
+.done{font-size:13.5px;color:var(--mute);display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:6px 0;min-height:36px}
+.done input{width:17px;height:17px;accent-color:var(--spine)}
+.qa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
+.qa .done{padding-top:10px}
+dl.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 28px;margin:10px 0}
+dl.kv>div{padding:10px 0;border-bottom:1px solid var(--rule)}
+dl.kv dt{font-weight:700}dl.kv dd{margin:2px 0 0;color:var(--mute)}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+mark.hl{background:color-mix(in srgb,var(--gold) 55%,transparent);color:inherit;border-radius:2px}
+.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 4px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+.menu{display:none}
+.scrim{display:none}
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;inset:0 auto 0 0;width:min(86vw,340px);z-index:30;transform:translateX(-105%);transition:transform .25s}
+ body.navopen aside{transform:none}
+ body.navopen .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20}
+ .menu{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:10;background:var(--spine);color:#fff;padding:10px 16px;margin:0 calc(-1*clamp(18px,4vw,56px));font-weight:700}
+ .menu button{font:inherit;background:#1d5c4c;color:#fff;border:0;border-radius:8px;padding:9px 12px;min-height:40px;cursor:pointer}
+ html{scroll-padding-top:64px}
+}
+@media(max-width:600px){
+ .row{grid-template-columns:minmax(0,1fr);gap:2px}
+ table{font-size:14px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:3px 0}
+ .stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mute)}
+ .story{padding:14px 14px 8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flash{animation:none}aside{transition:none}}
+@media print{aside,.menu,.done,.scrim{display:none!important}.app{display:block}details.ans>div{display:block}main{max-width:none}}
+
+.chip.cat{background:var(--soft)}
+.pts{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0}
+.pts span{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:4px 11px;font-size:14.5px}
+.pts span b{font-weight:700}
+.avoid{background:var(--warn);border-left:3px solid var(--warnB);border-radius:8px;padding:8px 12px;font-size:15.5px}
+.cheat li{margin-bottom:8px;font-size:17px}
+.vid{border:1px solid var(--rule);border-radius:10px;padding:10px 14px;background:var(--soft);font-size:15px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<div class="app">
+<aside aria-label="Search and navigation">
+ <div class="brand">Senior director round<small>AI and technology risk leadership · Northern Trust</small></div>
+ <div class="search"><input id="q" type="search" placeholder="Search everything (press /)" aria-label="Search" autocomplete="off"><button id="clearQ" aria-label="Clear search">×</button></div>
+ <div class="tools"><label class="tool" id="practice"><input type="checkbox" id="practiceToggle"> Practice mode</label><button class="tool" id="expandAll" type="button">Collapse all</button></div>
+ <div class="prog"><span id="progN">0</span> of <span id="progT">0</span> practised<div class="bar"><i id="progBar"></i></div></div>
+ <div id="results" aria-live="polite"></div>
+ <nav id="navlist"><div class="ng">Start here</div><a class="nl" href="#start" data-sec="start">What changes in this round</a><a class="nl" href="#reuse" data-sec="reuse">What to reuse from earlier prep</a><div class="ng">Your positioning</div><a class="nl" href="#position" data-sec="position">Vision, appetite and year one</a><div class="ng">Question bank</div><a class="nl" href="#vision" data-sec="vision">Vision and strategy</a><div class="nsub"><a href="#q-V1">V1 · The top AI risks for the bank</a><a href="#q-V2">V2 · Building the programme from a blank sheet</a><a href="#q-V3">V3 · Where AI governance should sit</a></div><a class="nl" href="#judge" data-sec="judge">Prioritisation and judgement</a><div class="nsub"><a href="#q-J1">J1 · Your three priorities for year one</a><a href="#q-J2">J2 · A launch your review says isn’t ready</a><a href="#q-J3">J3 · When to accept rather than block</a></div><a class="nl" href="#report" data-sec="report">Risk appetite and reporting</a><div class="nsub"><a href="#q-R1">R1 · Expressing risk appetite for AI</a><a href="#q-R2">R2 · What goes to the Chief Risk &amp; Control Officer</a><a href="#q-R3">R3 · How you know controls work</a></div><a class="nl" href="#reg" data-sec="reg">Regulators and audit</a><div class="nsub"><a href="#q-G1">G1 · What we show an examiner</a><a href="#q-G2">G2 · A finding you disagree with</a><a href="#q-G3">G3 · What SR 26-2 changes</a></div><a class="nl" href="#lead" data-sec="lead">Leadership and influence</a><div class="nsub"><a href="#q-L1">L1 · Changing a senior stakeholder’s mind</a><a href="#q-L2">L2 · Building and developing the team</a><a href="#q-L3">L3 · Relevant to engineering, not engineering</a></div><a class="nl" href="#fit" data-sec="fit">Fit and motivation</a><div class="nsub"><a href="#q-M1">M1 · Why you over external candidates</a><a href="#q-M2">M2 · Your biggest development area</a><a href="#q-M3">M3 · The role in three years</a></div><div class="ng">Closing</div><a class="nl" href="#ask" data-sec="ask">Questions to ask him</a><a class="nl" href="#cheat" data-sec="cheat">Ten lines to remember</a></nav>
+</aside>
+<div class="scrim"></div>
+<main>
+<div class="menu"><button id="menuBtn" type="button">☰ Menu and search</button><span>Senior director round</span></div>
+<div class="hero"><h1>Senior director round: leading AI and technology risk</h1>
+<p>For the Principal, Technology Risk and AI Governance interview with the Senior Director, Cyber Security IT Risk Management. Strategy, judgement, appetite, regulators, leadership and fit, with model answers built on your own experience.</p>
+<div class="stats"><div><b>18</b>questions</div><div><b>6</b>themes</div><div><b>4</b>appetite statements</div><div><b>5</b>questions to ask</div><div><b>20</b>video episodes</div></div></div>
+<section class="sec" id="start"><div class="grp">Start here</div><h2>What changes in this round</h2><p class="intro">Your technical and behavioural panel tested whether you can <b>assess and control</b> AI risk. A senior director who reports to the Chief Risk &amp; Control Officer is judging whether you can <b>run</b> it: set direction, prioritise, influence, and report it upwards. Expect fewer “how does it work” questions and more “what would you do, why, and how would you know it’s working”.</p>
+<div class="tw"><table class="stack"><thead><tr><th style="width:22%">Shift</th><th style="width:78%">What it means for your answers</th></tr></thead><tbody><tr><td data-l="Shift">Altitude</td><td data-l="What it means for your answers">From how a control works to whether the programme works, and what it means for the bank.</td></tr><tr><td data-l="Shift">Language</td><td data-l="What it means for your answers">Risk appetite, control environment, issues, acceptances and regulatory outcomes, not product features.</td></tr><tr><td data-l="Shift">Format</td><td data-l="What it means for your answers">Top-down answers: conclusion, two or three reasons, one example, in 60 to 90 seconds.</td></tr><tr><td data-l="Shift">Evidence</td><td data-l="What it means for your answers">Business and regulatory outcomes from your stories, not just technical results.</td></tr><tr><td data-l="Shift">What he's deciding</td><td data-l="What it means for your answers">Whether he can put you in front of the Chief Risk & Control Officer, a risk committee or an examiner.</td></tr></tbody></table></div>
+<div class="call key" data-unit data-title="Answer format"><div class="ct">The answer format for this round</div><p><b>Conclusion first</b>, then two or three reasons, then <b>one example</b>. Aim for 60–90 seconds and stop. Let him pull you into detail; don’t volunteer product features unless asked.</p></div>
+<div class="vid">This document matches the <b>Part 4 video</b> (senior director round, 20 episodes). Each question card shows its episode number.</div></section><section class="sec" id="reuse"><div class="grp">Start here</div><h2>What to reuse from earlier prep</h2><p class="intro">About a third of your earlier preparation carries straight over. Use it as proof, not as the headline.</p><ul><li>Your 90-second pitch, why you, the internal-candidate advantage and positioning lines (Part 3).</li><li>The 30-60-90 day plan (Part 3), now framed as the year-one top three.</li><li>Reporting against appetite and key risk indicators (Part 2, Reporting episode).</li><li>The examiner answer (Part 2, A9) and the Model Risk boundary (Part 2, Model Risk episode).</li><li>Risk language: inherent and residual, risk acceptance, effective challenge (Part 3, Risk words).</li><li>One or two technical proof points only, such as the agent that can call any web address (F8) or the cross-agent leak (A3).</li></ul></section><section class="sec" id="position"><div class="grp">Your positioning</div><h2>Vision, appetite and year one</h2>
+<div class="qa" data-unit data-title="Your vision in one line"><details class="ans say"><summary>Your vision in one line</summary><div>AI risk managed as part of the bank’s existing risk taxonomy: proportionate by tier, enforced by the platforms, and reported against appetite, so that safe AI becomes the fastest path to production.</div></details><label class="done"><input type="checkbox" data-key="dr-vision"> Practised</label></div>
+<div class="call tip" data-unit data-title="Risk appetite statement"><div class="ct">A draft AI risk appetite statement you could say aloud</div><ol class='lst'><li>No AI system makes decisions about clients or employees without accountable human approval.</li><li>No client or confidential data is processed by AI services outside approved providers, regions and deployment types.</li><li>Every AI system in production is inventoried, owned and tiered, with controls proportionate to its tier.</li><li>Material AI incidents are detected, contained and reported within existing operational risk timelines.</li></ol><p>Each statement is backed by a key risk indicator with amber and red thresholds; tolerance tightens by tier.</p></div>
+<div class="call key" data-unit data-title="Year-one top three"><div class="ct">Year-one top three</div><ol class='lst'><li><b>Know what exists:</b> inventory and tiering of AI use across Copilot, Copilot Studio and Foundry, sourced from the platforms.</li><li><b>Minimum standards, enforced:</b> by tier, through environment policies, identity and network baselines.</li><li><b>Quarterly reporting:</b> AI risk against appetite to the Chief Risk &amp; Control Officer, ending with decisions.</li></ol></div></section><section class="sec" id="vision"><div class="grp">Question bank</div><h2>Vision and strategy</h2><p class="intro">He wants to know whether you can set direction for AI and cloud risk across the bank, not just review agents one at a time.</p><article class="story" id="q-V1" data-unit data-title="V1 · The top AI risks for the bank">
+<header><h3>V1 · What do you see as the top AI risks for a bank like Northern Trust over the next two years?</h3><div class="meta"><span class="chip cat">Vision and strategy</span><span class="chip">Part 4 video · episode 2</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Whether you think in business and enterprise risk terms, not in attack techniques.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Data exposure</b> · oversharing, leakage through agents</span><span><b>Resilience and third parties</b> · concentration on a few AI providers</span><span><b>Conduct and client harm</b> · wrong output reaching clients</span><span><b>Ungoverned scale</b> · thousands of agents, unclear owners</span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>I&#x27;d frame it in our existing risk taxonomy rather than as a list of AI attacks. First, data exposure. Agents make whatever a person can open instantly findable, and some can act, so oversharing and leakage are the most likely real incidents. Second, operational resilience and third-party concentration. As AI moves into processes like client onboarding, an outage or a model change at a provider becomes a service disruption, and a small number of providers sit underneath almost everything. Third, conduct risk: an AI answer or action that reaches a client and is wrong, or a decision about a person that isn&#x27;t explainable. And underneath all three, ungoverned scale. With thousands of employee-built agents, the risk is not one bad agent; it&#x27;s not knowing what exists, who owns it and what it can reach.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Frame AI risk in the bank’s taxonomy</li><li>Data, resilience, conduct, and ungoverned scale</li><li>The real risk is not knowing what exists</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Leading with prompt injection or model jailbreaks. They are causes, not the business risks a senior director reports upward.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>Which one worries you most?</summary><div>Ungoverned scale, because it multiplies the other three. You can&#x27;t manage data, resilience or conduct risk for agents you can&#x27;t see. That&#x27;s why inventory and ownership come first in my plan.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-V1"> Practised</label></footer>
+</article><article class="story" id="q-V2" data-unit data-title="V2 · Building the programme from a blank sheet">
+<header><h3>V2 · If you had a blank sheet, how would you build the AI and cloud risk programme?</h3><div class="meta"><span class="chip cat">Vision and strategy</span><span class="chip">Part 4 video · episode 3</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Whether you have a coherent model, and whether it fits a large bank&#x27;s existing frameworks.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Integrate, don&#x27;t add</b> · existing taxonomy, RCSA, issues</span><span><b>Proportionate by tier</b> · effort matches blast radius</span><span><b>Enforced by platforms</b> · policy as code, not documents</span><span><b>Reported against appetite</b> · KRIs and decisions</span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>Four principles. First, integrate, don&#x27;t add. AI risk goes into the existing taxonomy, control library, RCSA and issue management, so owners and reporting already work. Second, proportionate by tier. A personal productivity agent and a client-facing agent shouldn&#x27;t get the same process. Effort follows the blast radius. Third, enforced by the platforms. Environment policies, Azure Policy and identity controls make the safe path the default, so we&#x27;re not relying on people reading a standard. Fourth, reported against appetite: a handful of key risk indicators with thresholds, and a clear ask of leadership each quarter. The aim is that safe AI becomes the fastest route to production.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Integrate into existing frameworks</li><li>Proportionate by tier, enforced by platforms</li><li>Report against appetite; safe is fastest</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Describing a brand-new AI governance structure with its own committees and forms. It sounds like a parallel bureaucracy.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>What would you not do?</summary><div>Build a separate AI risk register, or review every agent by hand. Both collapse under the volume, and both cut AI off from the risk processes the bank already trusts.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-V2"> Practised</label></footer>
+</article><article class="story" id="q-V3" data-unit data-title="V3 · Where AI governance should sit">
+<header><h3>V3 · Where should AI governance sit: with us, with Model Risk, or with the data office?</h3><div class="meta"><span class="chip cat">Vision and strategy</span><span class="chip">Part 4 video · episode 4</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Whether you understand the three-lines model and can avoid turf wars.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>First line owns</b> · business owners, platform teams</span><span><b>Second line: shared lenses</b> · technology, model, privacy, compliance</span><span><b>One intake, one evidence pack</b> · no duplicate assessments</span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>Honestly, it&#x27;s a shared responsibility, and the design question is how to make it feel like one process to the business. The first line owns the risk: business owners and the platform teams. In the second line, each function brings a lens. Technology and cyber risk for the system and its controls, Model Risk for whether a model&#x27;s outputs are sound, Privacy and Compliance for data and conduct. What I&#x27;d push for is one intake and one evidence pack, so a team building an agent isn&#x27;t assessed four times. Our role is to own the AI technology risk framework and make sure the lenses fit together.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>First line owns the risk</li><li>Second line brings distinct lenses</li><li>One intake, one evidence pack</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Claiming AI governance should all sit with this team. It reads as empire-building to someone who works with those peers.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>What if Model Risk wants to validate every agent?</summary><div>I&#x27;d agree a threshold together: agents that estimate, score or rank for decisions are models in their sense; drafting assistants are not. Then share our evaluation and red-team evidence so their validation is faster.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-V3"> Practised</label></footer>
+</article></section><section class="sec" id="judge"><div class="grp">Question bank</div><h2>Prioritisation and judgement</h2><p class="intro">Senior risk leaders are judged on what they choose not to do, and on proportionate calls under pressure.</p><article class="story" id="q-J1" data-unit data-title="J1 · Your three priorities for year one">
+<header><h3>J1 · You can only do three things in your first year. What are they?</h3><div class="meta"><span class="chip cat">Prioritisation and judgement</span><span class="chip">Part 4 video · episode 5</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Prioritisation and realism.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Know what exists</b> · inventory and tiering</span><span><b>Minimum standards, enforced</b> · by platform, by tier</span><span><b>Quarterly reporting</b> · against appetite</span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>One: know what exists. A complete inventory of AI use across Copilot, Copilot Studio and Foundry, with owners and tiers, sourced from the platforms rather than surveys. Two: minimum control standards by tier, enforced through the platforms: environment routing, data policies, identity and network baselines, so the bulk of agents are safe by default. Three: a quarterly report to the Chief Risk &amp; Control Officer on AI risk against appetite: coverage, control health, incidents and open acceptances, ending with the decisions we need. Everything else, like deep assessments of the highest-risk agents, runs through those three. They&#x27;re the foundation that lets the rest scale.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Inventory and tiering</li><li>Enforced minimum standards</li><li>Quarterly report against appetite</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">A list of ten initiatives. It signals you can&#x27;t prioritise.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>Why not start with the highest-risk agents?</summary><div>I would review the few critical ones in parallel, but without the inventory I can&#x27;t be sure which ones are highest-risk. Visibility comes first because it&#x27;s fast and changes nothing for the business.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-J1"> Practised</label></footer>
+</article><article class="story" id="q-J2" data-unit data-title="J2 · A launch your review says isn’t ready">
+<header><h3>J2 · A business head wants to launch a client-facing agent in six weeks. Your review says it isn&#x27;t ready. What do you do?</h3><div class="meta"><span class="chip cat">Prioritisation and judgement</span><span class="chip">Part 4 video · episode 6</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Whether you enable the business while holding a line, and how you escalate.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Separate must-fix from nice-to-have</b></span><span><b>Offer a safer path</b> · pilot, narrower scope, human review</span><span><b>If still at odds, escalate cleanly</b> · risk acceptance at the right level</span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>I&#x27;d start by separating what must be fixed from what would be nice. Usually two or three issues really matter for a client-facing agent: data exposure, accuracy on the core use case, and the ability to stop it quickly. Then I&#x27;d offer a safer path that still meets the date. A limited pilot with friendly clients, a narrower scope, or human review of every answer until evaluations hit the threshold. If we still disagree, I don&#x27;t block quietly or give in quietly. The residual risk goes to the right level for a formal decision, with conditions and an expiry, and both views are written down. In my experience, offering the safer path solves it most of the time. Business leaders want to launch safely; they need options, not a no.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Separate must-fix from nice-to-have</li><li>Offer a path that keeps the date</li><li>Escalate transparently, with conditions and expiry</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Saying you&#x27;d simply block it, or simply accept the risk to keep the relationship.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>Who should accept that risk?</summary><div>Someone accountable for the client outcome at a level matching the tier, typically the business executive, with the second line&#x27;s view recorded. Risk acceptance isn&#x27;t ours to give; challenge is.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-J2"> Practised</label></footer>
+</article><article class="story" id="q-J3" data-unit data-title="J3 · When to accept rather than block">
+<header><h3>J3 · How do you decide when to accept a risk rather than block?</h3><div class="meta"><span class="chip cat">Prioritisation and judgement</span><span class="chip">Part 4 video · episode 7</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Proportionality and an explicit decision method.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Is it within appetite?</b></span><span><b>Is the impact reversible?</b></span><span><b>Are there compensating controls?</b></span><span><b>Is it time-bound and owned?</b></span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>Four questions. Is the residual risk within appetite? Is the potential impact reversible, or does it reach clients, money or regulators in a way we can&#x27;t undo? Are there compensating controls, like human review or tighter monitoring, while the main control is built? And is the acceptance owned at the right level, with conditions and an expiry date? If the answer is yes across the board, acceptance is a perfectly good outcome. Blocking should be rare, reserved for irreversible harm outside appetite with no compensating control.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Appetite, reversibility, compensating controls, ownership</li><li>Acceptance is a legitimate outcome</li><li>Block only irreversible harm outside appetite</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Treating risk acceptance as a failure. Senior risk leaders see it as part of the system.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>What happens when an acceptance expires?</summary><div>It comes back automatically: either the fix is done and evidenced, or the owner re-accepts with a reason. Expired acceptances are one of my key risk indicators.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-J3"> Practised</label></footer>
+</article></section><section class="sec" id="report"><div class="grp">Question bank</div><h2>Risk appetite and reporting</h2><p class="intro">He reports to the Chief Risk &amp; Control Officer. He needs someone who can turn AI risk into appetite, indicators and decisions.</p><article class="story" id="q-R1" data-unit data-title="R1 · Expressing risk appetite for AI">
+<header><h3>R1 · How would you express risk appetite for AI?</h3><div class="meta"><span class="chip cat">Risk appetite and reporting</span><span class="chip">Part 4 video · episode 8</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Whether you can turn principles into statements a committee can approve and measure.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Qualitative statements</b> · what we will and won&#x27;t do</span><span><b>Measurable limits</b> · KRIs with thresholds</span><span><b>Tolerance by tier</b> · stricter as impact rises</span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>A short set of qualitative statements, each backed by a measurable indicator. For example: no AI makes decisions about clients or employees without accountable human approval. No client or confidential data is processed by AI services outside approved regions and providers. And every AI system in production is inventoried, owned and tiered. Then the indicators: the share of discovered agents that are registered and owned, overdue reviews, data exposure incidents, and expired risk acceptances, each with amber and red thresholds. Tolerance tightens by tier: low tolerance for anything client-facing, more room for internal productivity, which is how we keep innovation moving.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Statements a committee can approve</li><li>Each backed by an indicator and threshold</li><li>Tolerance tightens by tier</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Saying the bank has zero appetite for AI risk. It&#x27;s not credible and would stop adoption.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>How would you get it approved?</summary><div>Draft it with the first line and the other second-line functions, test it on real use cases, then take it through the risk committee alongside existing technology risk appetite rather than as a separate document.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-R1"> Practised</label></footer>
+</article><article class="story" id="q-R2" data-unit data-title="R2 · What goes to the Chief Risk &amp; Control Officer">
+<header><h3>R2 · What would you put in front of the Chief Risk &amp; Control Officer each quarter?</h3><div class="meta"><span class="chip cat">Risk appetite and reporting</span><span class="chip">Part 4 video · episode 9</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Executive communication: brevity, insight and decisions.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Headline</b> · within appetite or not, and why</span><span><b>Four indicators</b> · coverage, control health, incidents, exceptions</span><span><b>Top risks and trend</b></span><span><b>Decisions needed</b></span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>One page. A headline first: are we within appetite, and what changed since last quarter. Then four indicators against thresholds: coverage of the AI inventory, control health such as overdue reviews or missing evaluations, incidents and blocked attacks, and open or expired risk acceptances. Then the top three risks with their trend, and finally the decisions we need: accept, fund a fix, or slow a rollout. A senior leader shouldn&#x27;t have to read the detail to know what to do. The detail is there for anyone who wants it.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Headline first</li><li>Four indicators with thresholds</li><li>End with the decisions needed</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Reporting agent counts or activity metrics without saying whether risk is inside appetite.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>Where does the data come from?</summary><div>Automatically from the platforms: Agent 365, Purview, Defender and the Power Platform and Foundry inventories. If an indicator needs a survey, it&#x27;ll be stale before it&#x27;s reported.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-R2"> Practised</label></footer>
+</article><article class="story" id="q-R3" data-unit data-title="R3 · How you know controls work">
+<header><h3>R3 · How do you know our controls are actually working?</h3><div class="meta"><span class="chip cat">Risk appetite and reporting</span><span class="chip">Part 4 video · episode 10</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Assurance thinking: design versus operating effectiveness, and evidence.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Design effectiveness</b> · right control for the risk</span><span><b>Operating effectiveness</b> · worked all period, on a sample</span><span><b>Continuous evidence</b> · telemetry, not attestations</span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>Two tests. Design effectiveness: if the control works as described, does it actually reduce the risk? Operating effectiveness: did it work consistently across the period, shown on a sample with evidence. For AI, I prefer evidence the platforms produce continuously: policy compliance exports, guardrail block rates, access review completion, evaluation results per release, rather than annual attestations. That&#x27;s what I do today in our Risk and Control Security Assessment for operating system platforms, and it&#x27;s what auditors and examiners will expect for AI.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Design and operating effectiveness</li><li>Continuous, system-generated evidence</li><li>Same discipline as today’s RCSA</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Answering only with &#x27;we test them annually&#x27;.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>What if a control works on paper but not in practice?</summary><div>That&#x27;s an operating effectiveness failure: raise an issue with an owner and date, check whether risk materialised, and if it recurs across many agents, fix it at the platform pattern rather than one by one.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-R3"> Practised</label></footer>
+</article></section><section class="sec" id="reg"><div class="grp">Question bank</div><h2>Regulators and audit</h2><p class="intro">Regulatory confidence is the outcome his function is measured on.</p><article class="story" id="q-G1" data-unit data-title="G1 · What we show an examiner">
+<header><h3>G1 · An examiner asks how we govern AI. What do we show them?</h3><div class="meta"><span class="chip cat">Regulators and audit</span><span class="chip">Part 4 video · episode 11</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Regulatory readiness and honesty.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Framework</b> · mapped to SR 26-2, EU AI Act</span><span><b>Inventory</b> · from platforms, with completeness check</span><span><b>Evidence packs</b> · top-tier agents</span><span><b>Known gaps with plans</b></span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>Four things. The framework, and how it maps to the model risk guidance and, for our EU entities, the EU AI Act and DORA. The inventory, sourced from the platforms, and how we know it&#x27;s complete, for example by reconciling it with telemetry and licences. A standard evidence pack for each top-tier agent: assessment, controls, test and red-team results, Model Risk&#x27;s view where relevant, acceptances and monitoring. And our known gaps, with owners and dates. Examiners trust a known gap with a credible plan far more than a polished claim that doesn&#x27;t hold up.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Framework, inventory, evidence packs</li><li>Show how you know the inventory is complete</li><li>Be open about gaps with dated plans</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Promising that everything is already in place.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>How long should it take to produce that pack?</summary><div>Hours, not weeks. If it takes weeks, that&#x27;s the first thing I&#x27;d fix, before anyone asks.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-G1"> Practised</label></footer>
+</article><article class="story" id="q-G2" data-unit data-title="G2 · A finding you disagree with">
+<header><h3>G2 · How do you handle an audit or regulatory finding you disagree with?</h3><div class="meta"><span class="chip cat">Regulators and audit</span><span class="chip">Part 4 video · episode 12</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Maturity: respectful challenge, through the right channel, with evidence.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Understand the concern</b></span><span><b>Challenge with evidence</b> · facts, not opinion</span><span><b>Agree, or escalate properly</b></span><span><b>Fix the substance anyway</b></span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>First, make sure I understand the concern behind the finding, because there&#x27;s usually a real risk underneath even if the wording is off. If we still disagree on the facts, I&#x27;d challenge through the formal response with evidence, and early, not at the last minute. If it stands, we accept it and fix it properly. And even when a finding is reworded, I&#x27;d usually fix the underlying weakness anyway, because the examiner may come back to it.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Understand the concern behind it</li><li>Challenge with evidence, early</li><li>Fix the substance regardless</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Sounding adversarial toward auditors or regulators.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>Any example?</summary><div>At Barclays I led audits on our cloud and Kubernetes platforms. Where we disagreed on scope or wording, we resolved it by walking auditors through how the control worked with system-generated evidence; that usually settled it.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-G2"> Practised</label></footer>
+</article><article class="story" id="q-G3" data-unit data-title="G3 · What SR 26-2 changes">
+<header><h3>G3 · What does the new model risk guidance, SR twenty-six two, change for us?</h3><div class="meta"><span class="chip cat">Regulators and audit</span><span class="chip">Part 4 video · episode 13</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Current regulatory awareness and its practical meaning.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Principles-based, risk-tiered</b> · effort follows materiality</span><span><b>AI clearly in scope</b> · where outputs drive decisions</span><span><b>Align tiering</b> · AI tiers with model tiers</span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>It replaced the older guidance this year with a more principles-based, risk-tiered approach. Effort is meant to follow materiality, which fits proportionate AI governance well. Practically, AI systems whose outputs drive decisions are clearly in scope for model risk management, so the boundary between technology risk and model risk needs to be explicit. The first thing I&#x27;d do is align our AI tiering with Model Risk&#x27;s model tiering, so one intake decides both and nothing is assessed twice or missed.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Principles-based and risk-tiered</li><li>Decision-driving AI is in scope</li><li>Align AI tiers with model tiers</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Getting drawn into detail you can&#x27;t support. Stay at the level of what it means for the bank.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>Is every agent a model then?</summary><div>No. Agents that estimate, score or rank for decisions usually are; agents that draft or summarise usually aren&#x27;t. All of them still need technology risk controls.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-G3"> Practised</label></footer>
+</article></section><section class="sec" id="lead"><div class="grp">Question bank</div><h2>Leadership and influence</h2><p class="intro">Can you lead a team, and hold a line with senior business and technology leaders without becoming a blocker?</p><article class="story" id="q-L1" data-unit data-title="L1 · Changing a senior stakeholder’s mind">
+<header><h3>L1 · Tell me about a time you changed a senior stakeholder&#x27;s mind.</h3><div class="meta"><span class="chip cat">Leadership and influence</span><span class="chip">Part 4 video · episode 14</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Influence with evidence, and an outcome that matters to the business.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Situation</b> · risk platform not delivering</span><span><b>Evidence, not opinion</b> · assessed against its purpose</span><span><b>Options, no surprises</b> · proof of concept before switching</span><span><b>Outcome</b> · honest view, risk routed to owners</span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>At Anaplan, leadership believed our vulnerability risk platform was giving us the visibility we needed. My view was that it wasn&#x27;t. Rather than argue, I assessed it against what it was meant to deliver: coverage, de-duplication, prioritisation, ownership and cost, and took the gaps to the CISO plainly, with evidence. I came with options, not just a problem: a proof of concept and proof of value for a replacement before any decision. The result was an honest assessment for leadership and risk routed to the right owners. The lesson I took: senior people change their minds for evidence and options, never for opinion.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Evidence, not opinion</li><li>Bring options, not just problems</li><li>No surprises for senior leaders</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">A story where you were simply right and they were wrong. Show respect for the leader&#x27;s position.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>What would you do if they&#x27;d still said no?</summary><div>Record the risk and the decision, agree what would trigger a revisit, and keep monitoring. Then it&#x27;s a managed decision, not a disagreement.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-L1"> Practised</label></footer>
+</article><article class="story" id="q-L2" data-unit data-title="L2 · Building and developing the team">
+<header><h3>L2 · How would you build and develop the team?</h3><div class="meta"><span class="chip cat">Leadership and influence</span><span class="chip">Part 4 video · episode 15</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>People leadership and capability planning.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Blend of skills</b> · risk, cloud, AI engineering</span><span><b>Grow, then hire</b> · develop people already here</span><span><b>Leverage through automation</b> · and first-line champions</span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>AI risk needs a blend that&#x27;s rare in one person: risk and control discipline, cloud and identity depth, and enough AI engineering to challenge designs. I&#x27;d build that blend across the team. I&#x27;d develop people already here first, because they know the bank, with hands-on learning like red-team exercises and shadowing platform teams, then hire for the gaps. And a small team scales through leverage: automated evidence from the platforms, and a network of first-line champions in engineering. I led teams of six at Barclays and nine at Anaplan, and both worked that way.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Build a blend of risk, cloud and AI skills</li><li>Develop internally, then hire for gaps</li><li>Scale through automation and champions</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Talking only about hiring. It suggests you&#x27;d overlook existing people.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>What skill is hardest to find?</summary><div>People who can read an architecture and translate it into risk language for a committee. I&#x27;d grow that by pairing engineers with risk specialists on real reviews.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-L2"> Practised</label></footer>
+</article><article class="story" id="q-L3" data-unit data-title="L3 · Relevant to engineering, not engineering">
+<header><h3>L3 · How do you stay relevant to engineering without becoming engineering?</h3><div class="meta"><span class="chip cat">Leadership and influence</span><span class="chip">Part 4 video · episode 16</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Second-line independence versus credibility.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Credible challenge</b> · understand how it&#x27;s built</span><span><b>Independent judgement</b> · we don&#x27;t design it</span><span><b>Make the safe path easy</b> · patterns, not tickets</span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>Credibility comes from understanding how things are built, so engineers can&#x27;t wave away the challenge. That&#x27;s my background, and it helps. But independence comes from not owning the design. We set the standard and test whether it&#x27;s met; the first line designs and runs it. The best way to stay relevant is to make the safe path easy: reference patterns and automated checks engineers actually want to use, rather than review tickets they have to queue for.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Credible because you understand the build</li><li>Independent because you don&#x27;t own it</li><li>Make the safe path the easy path</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Implying you&#x27;d personally fix engineering problems. That blurs the second-line role.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>Isn&#x27;t that a conflict for someone from engineering?</summary><div>It would be if I kept designing. In this role my job is to challenge and assure. The engineering background makes the challenge better, not softer.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-L3"> Practised</label></footer>
+</article></section><section class="sec" id="fit"><div class="grp">Question bank</div><h2>Fit and motivation</h2><p class="intro">Why you, why now, and whether he can put you in front of his boss.</p><article class="story" id="q-M1" data-unit data-title="M1 · Why you over external candidates">
+<header><h3>M1 · Why you, when there are more senior external candidates?</h3><div class="meta"><span class="chip cat">Fit and motivation</span><span class="chip">Part 4 video · episode 17</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Confidence without arrogance; your unique value.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Built it before</b> · AI risk framework, cloud risk team</span><span><b>Technically credible</b> · challenge at design level</span><span><b>Already trusted here</b> · know the teams and platforms</span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>Three reasons. I&#x27;ve built this before: an AI risk framework end to end at Anaplan, and cloud and Kubernetes risk processes and audits at Barclays. I can challenge AI designs at the level they&#x27;re built, which is where most AI risk is actually decided. And I&#x27;m already inside. I know our engineering, cloud, identity and threat teams, and adoption by the first line is the hardest part of this job. An external hire spends six months learning what I already know.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Built it before</li><li>Technically credible challenge</li><li>Already trusted inside the bank</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Criticising external candidates or overselling.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>What would an external hire bring that you don&#x27;t?</summary><div>Possibly broader regulator-facing experience at enterprise scale. I&#x27;d close that by partnering closely with Compliance and Audit from day one, and I&#x27;d value his guidance there.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-M1"> Practised</label></footer>
+</article><article class="story" id="q-M2" data-unit data-title="M2 · Your biggest development area">
+<header><h3>M2 · What&#x27;s your biggest development area for this role?</h3><div class="meta"><span class="chip cat">Fit and motivation</span><span class="chip">Part 4 video · episode 18</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Self-awareness and a plan.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Real gap</b> · enterprise-scale framework ownership</span><span><b>How I&#x27;m closing it</b> · partnering, structured exposure</span><span><b>Proof I learn fast</b></span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>Formal ownership of an enterprise-wide framework at a bank of this scale, including direct regulator engagement. I&#x27;ve owned frameworks at platform and company level, so the gap is scale and regulatory exposure. I&#x27;d close it by partnering early with Model Risk, Compliance and Audit, and by learning from how your function already engages examiners. And I&#x27;ve closed similar gaps quickly before: moving from engineering into running a risk team at Barclays, and building an AI framework at Anaplan when there was no template.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Name a real, relevant gap</li><li>Show a concrete plan to close it</li><li>Prove you learn fast</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">A disguised strength, like &#x27;I work too hard&#x27;.</div></div>
+<div class="fus"><div class="lab2">Likely follow-up</div><details class="ans fu"><summary>How will we know you&#x27;ve closed it?</summary><div>When the first examination or audit of AI governance goes through without surprises, and the evidence pack is produced in hours.</div></details></div>
+<footer><label class="done"><input type="checkbox" data-key="dr-M2"> Practised</label></footer>
+</article><article class="story" id="q-M3" data-unit data-title="M3 · The role in three years">
+<header><h3>M3 · Where do you see this role in three years?</h3><div class="meta"><span class="chip cat">Fit and motivation</span><span class="chip">Part 4 video · episode 19</span></div></header>
+<div class="row"><div class="lab">What he’s testing</div><div>Ambition aligned with the function&#x27;s goals.</div></div>
+<div class="row"><div class="lab">Answer structure</div><div class="pts"><span><b>Year one</b> · visibility and standards</span><span><b>Year two</b> · automated assurance</span><span><b>Year three</b> · AI risk as business as usual</span></div></div>
+<details class="ans say"><summary>Model answer (about 60–90 seconds)</summary><div>In year one, the foundations: a complete inventory, enforced standards, and reporting against appetite. In year two, assurance that runs largely automatically from the platforms, so the team spends its time on the highest-risk systems and new technology. By year three, I&#x27;d like AI risk to be business as usual, part of how every technology risk is managed, and the team known as the people who help the bank adopt AI faster, safely.</div></details>
+<div class="row"><div class="lab">Remember</div><div><ul><li>Year one: foundations</li><li>Year two: automated assurance</li><li>Year three: AI risk as business as usual</li></ul></div></div>
+<div class="row"><div class="lab">Avoid</div><div class="avoid">Talking about your next promotion rather than the function&#x27;s outcomes.</div></div>
+
+<footer><label class="done"><input type="checkbox" data-key="dr-M3"> Practised</label></footer>
+</article></section><section class="sec" id="ask"><div class="grp">Closing</div><h2>Questions to ask him</h2><p class="intro">Pick two or three. Questions about his world, and his boss’s priorities, show you already think at his level.</p><div class="qa" data-unit data-title="What does the Chief Risk & Control Officer most want from AI and technology risk over the next twelve months?"><details class="ans"><summary>What does the Chief Risk & Control Officer most want from AI and technology risk over the next twelve months?</summary><div><p><i>Why ask it:</i> Shows you think one level up and want to align with his boss&#x27;s priorities.</p></div></details><label class="done"><input type="checkbox" data-key="dr-ask-0"> Practised</label></div><div class="qa" data-unit data-title="Where is the control environment strongest today, and where does it worry you most?"><details class="ans"><summary>Where is the control environment strongest today, and where does it worry you most?</summary><div><p><i>Why ask it:</i> Invites him to share real priorities; gives you material for a follow-up answer.</p></div></details><label class="done"><input type="checkbox" data-key="dr-ask-1"> Practised</label></div><div class="qa" data-unit data-title="How mature is the working relationship between Cyber IT Risk and Model Risk on AI?"><details class="ans"><summary>How mature is the working relationship between Cyber IT Risk and Model Risk on AI?</summary><div><p><i>Why ask it:</i> Signals you know where friction usually sits.</p></div></details><label class="done"><input type="checkbox" data-key="dr-ask-2"> Practised</label></div><div class="qa" data-unit data-title="What would make this hire a success in your eyes a year from now?"><details class="ans"><summary>What would make this hire a success in your eyes a year from now?</summary><div><p><i>Why ask it:</i> Lets you anchor your plan to his definition of success.</p></div></details><label class="done"><input type="checkbox" data-key="dr-ask-3"> Practised</label></div><div class="qa" data-unit data-title="How do you see this role with the first line: partner, challenger, or both?"><details class="ans"><summary>How do you see this role with the first line: partner, challenger, or both?</summary><div><p><i>Why ask it:</i> Shows you understand the second-line balance.</p></div></details><label class="done"><input type="checkbox" data-key="dr-ask-4"> Practised</label></div></section><section class="sec" id="cheat"><div class="grp">Closing</div><h2>Ten lines to remember</h2><div class="call key" data-unit data-title="Ten lines to remember"><div class="ct">Read this the evening before and again 30 minutes before the call</div><ol class="cheat"><li>Answer top down: conclusion, two or three reasons, one example.</li><li>AI risk lives inside the existing taxonomy, not in a silo.</li><li>Proportionate by tier, enforced by platforms, reported against appetite.</li><li>Year one: inventory and tiering; enforced minimum standards; quarterly report against appetite.</li><li>The real risk is ungoverned scale: not knowing what exists, who owns it and what it can reach.</li><li>Offer the business a safer path before you say no; escalate transparently if needed.</li><li>Acceptance is a legitimate outcome when it&#x27;s owned, conditioned and time-bound.</li><li>Examiners trust a known gap with a plan more than a polished claim.</li><li>Credible because I understand the build; independent because I don&#x27;t own it.</li><li>Safe AI should be the fastest path to production.</li></ol></div></section>
+</main>
+</div>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const answers=$$('details.ans');
+function setPractice(on){document.body.classList.toggle('practice',on);answers.forEach(d=>{d.open=!on&&!d.classList.contains('fu')});store.set('dr-practice',on?'1':'0')}
+const pt=$('#practiceToggle');pt.checked=store.get('dr-practice')==='1';setPractice(pt.checked);
+pt.addEventListener('change',()=>setPractice(pt.checked));
+$('#expandAll').addEventListener('click',()=>{const anyClosed=answers.some(d=>!d.open);answers.forEach(d=>d.open=anyClosed);$('#expandAll').textContent=anyClosed?'Collapse all':'Expand all'});
+/* progress */
+const boxes=$$('.done input');
+function prog(){const n=boxes.filter(b=>b.checked).length;$('#progN').textContent=n;$('#progT').textContent=boxes.length;$('#progBar').style.width=(boxes.length?100*n/boxes.length:0)+'%'}
+boxes.forEach(b=>{b.checked=store.get('dr-done-'+b.dataset.key)==='1';b.addEventListener('change',()=>{store.set('dr-done-'+b.dataset.key,b.checked?'1':'0');prog()})});prog();
+/* scrollspy */
+const links=new Map($$('.nl').map(a=>[a.dataset.sec,a]));
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=links.get(e.target.id);if(a){a.classList.add('on');}}})},{rootMargin:'-20% 0px -70% 0px'});
+$$('section.sec').forEach(s=>spy.observe(s));
+/* mobile drawer */
+const body=document.body;
+$('#menuBtn').addEventListener('click',()=>body.classList.add('navopen'));
+$('.scrim').addEventListener('click',()=>body.classList.remove('navopen'));
+$$('aside a').forEach(a=>a.addEventListener('click',()=>body.classList.remove('navopen')));
+/* search */
+const units=$$('[data-unit]').map(el=>{const sec=el.closest('section.sec');return{el,sec:sec?sec.querySelector('h2').textContent:'',title:el.dataset.title||'',text:(()=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const a=[];while(w.nextNode())a.push(w.currentNode.nodeValue);return a.join(' ').replace(/\s+/g,' ').replace(/ Practised$/,'').trim()})(),id:el.id||(el.id='u'+Math.random().toString(36).slice(2,9))}});
+const q=$('#q'),res=$('#results'),wrap=$('.search');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function clearMarks(){$$('mark.hl').forEach(m=>{const t=document.createTextNode(m.textContent);m.replaceWith(t);t.parentNode.normalize()})}
+function markIn(el,terms){const re=new RegExp('('+terms.map(rx).join('|')+')','gi');const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,mark')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(n=>{if(!re.test(n.nodeValue))return;re.lastIndex=0;const f=document.createElement('span');f.innerHTML=esc(n.nodeValue).replace(re,'<mark class="hl">$1</mark>');n.replaceWith(...f.childNodes)})}
+function run(){const v=q.value.trim();wrap.classList.toggle('has',v.length>0);clearMarks();if(v.length<2){body.classList.remove('searching');return}
+ body.classList.add('searching');const terms=v.toLowerCase().split(/\s+/).filter(Boolean);
+ const hits=units.filter(u=>{const t=(u.title+' '+u.text).toLowerCase();return terms.every(x=>t.includes(x))});
+ const out=hits.slice(0,60).map(u=>{const low=u.text.toLowerCase();const i=Math.max(0,low.indexOf(terms[0])-60);let snip=u.text.slice(i,i+170);snip=(i>0?'…':'')+esc(snip)+'…';snip=snip.replace(new RegExp('('+terms.map(rx).join('|')+')','gi'),'<mark>$1</mark>');return `<a class="res" href="#${u.id}" data-id="${u.id}"><b>${esc(u.title||u.sec)}</b><span>${esc(u.sec)} · ${snip}</span></a>`}).join('');
+ res.innerHTML=`<div class="rescount">${hits.length} match${hits.length===1?'':'es'}${hits.length>60?' (showing 60)':''}</div>`+(out||'<div class="rescount">Try a different word.</div>');
+ hits.slice(0,60).forEach(u=>markIn(u.el,terms));}
+let t;q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(run,140)});
+$('#clearQ').addEventListener('click',()=>{q.value='';run();q.focus()});
+res.addEventListener('click',e=>{const a=e.target.closest('.res');if(!a)return;const el=document.getElementById(a.dataset.id);if(!el)return;$$('details',el).forEach(d=>d.open=true);if(el.tagName==='DETAILS')el.open=true;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();body.classList.add('navopen');q.focus()}if(e.key==='Escape'&&document.activeElement===q){q.value='';run()}});
+/* open nav sub-list for target story */
+window.addEventListener('hashchange',()=>{const el=document.getElementById(location.hash.slice(1));if(el&&el.matches('details'))el.open=true});
+}
+</script>
+</body></html>
